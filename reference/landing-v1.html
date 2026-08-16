@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chairside — dental marketing that fills the schedule</title>
+<meta name="description" content="Chairside runs search, Maps and follow-up for private dental practices, and reports in chairs filled — not impressions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233A22E6'/%3E%3Crect x='7' y='9' width='18' height='4' rx='2' fill='white' opacity='.45'/%3E%3Crect x='7' y='19' width='18' height='4' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --porcelain:#EAEDF2;
+  --enamel:#FFFFFF;
+  --ink:#0E1116;
+  --ink-2:#5B6472;
+  --cure:#3A22E6;
+  --cure-soft:#ECE9FE;
+  --open:#9A5A10;
+  --open-soft:#FAEEDD;
+  --line:#D5DAE2;
+
+  --display:"Archivo", "Helvetica Neue", Helvetica, sans-serif;
+  --body:"Inter", system-ui, -apple-system, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --pad:clamp(20px, 5vw, 64px);
+  --max:1180px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--porcelain);
+  line-height:1.55;
+  font-size:clamp(1rem, .96rem + .2vw, 1.06rem);
+  letter-spacing:-.011em;
+  font-feature-settings:"cv05" 1, "ss03" 1;
+  overflow-x:hidden;
+}
+a{color:inherit}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+
+:focus-visible{outline:2.5px solid var(--cure);outline-offset:3px;border-radius:3px}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-2);
+}
+
+/* ---------- header ---------- */
+.site-head{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding-block:22px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);
+  font-weight:700;font-stretch:92%;font-size:1.15rem;letter-spacing:-.025em;text-decoration:none}
+.brand svg{display:block;border-radius:6px}
+.head-nav{display:flex;align-items:center;gap:28px;font-size:.94rem}
+.head-nav a{text-decoration:none;color:var(--ink-2)}
+.head-nav a:hover{color:var(--ink)}
+.head-nav .btn{color:var(--enamel)}
+@media (max-width:720px){ .head-nav .nav-link{display:none} }
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--body);font-weight:600;font-size:.95rem;
+  padding:12px 20px;border-radius:999px;border:1px solid transparent;
+  background:var(--cure);color:var(--enamel);text-decoration:none;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:hover{background:#2C17C4;transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(58,34,230,.65)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:transparent;border-color:var(--ink);box-shadow:none}
+.btn-light{background:var(--enamel);color:var(--ink)}
+.btn-light:hover{background:var(--enamel);box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-block:clamp(36px,6vw,72px) clamp(56px,8vw,96px)}
+.hero::before{ /* operatory lamp */
+  content:"";position:absolute;inset:-30% -10% auto auto;width:70vw;height:70vw;
+  background:radial-gradient(circle, rgba(58,34,230,.09), rgba(58,34,230,0) 62%);
+  pointer-events:none;z-index:0;
+}
+.hero-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
+  gap:clamp(32px,5vw,64px);align-items:center;
+}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr;gap:40px} }
+
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-stretch:88%;
+  font-size:clamp(2.7rem, 6.6vw, 4.9rem);
+  line-height:.95;
+  letter-spacing:-.033em;
+  margin:18px 0 20px;
+  text-wrap:balance;
+}
+h1 em{font-style:normal;color:var(--cure)}
+.hero-sub{max-width:46ch;color:var(--ink-2);font-size:1.08rem}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-note{margin-top:18px;font-family:var(--mono);font-size:.74rem;color:var(--ink-2)}
+
+/* ---------- schedule (signature) ---------- */
+.sched{
+  background:var(--enamel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:0 30px 60px -34px rgba(14,17,22,.35);
+  overflow:hidden;
+}
+.sched-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:16px 18px;border-bottom:1px solid var(--line);
+}
+.sched-day{font-family:var(--display);font-weight:600;font-stretch:92%;font-size:1.05rem;letter-spacing:-.02em}
+.sched-op{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);letter-spacing:.06em}
+
+.sched-rows{list-style:none}
+.row{
+  display:grid;grid-template-columns:58px minmax(0,1fr) auto;
+  align-items:center;gap:12px;
+  padding:11px 18px;
+  border-bottom:1px solid #EEF0F4;
+  border-left:3px solid transparent;
+}
+.row:last-child{border-bottom:0}
+.time{font-family:var(--mono);font-size:.78rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.slot{display:grid;min-width:0}
+.slot > *{grid-area:1/1;min-width:0}
+.label{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--cure);background:var(--cure-soft);padding:3px 8px;border-radius:999px;white-space:nowrap;
+}
+
+/* states */
+.row.booked{border-left-color:var(--line)}
+.row.booked .label{color:var(--ink)}
+.row.lunch{background:#F7F8FA}
+.row.lunch .label{color:var(--ink-2);font-style:italic}
+
+.row.open{border-left-color:var(--open)}
+.open-tag{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--open);background:var(--open-soft);border:1px dashed rgba(154,90,16,.45);
+  border-radius:6px;padding:3px 9px;justify-self:start;
+}
+.new-tag{opacity:0;transform:translateY(5px);transition:opacity .45s ease, transform .45s ease}
+.new-tag b{font-weight:600}
+.row .src{opacity:0;transition:opacity .45s ease .1s}
+
+.row.filled{border-left-color:var(--cure);background:linear-gradient(90deg, rgba(58,34,230,.05), rgba(58,34,230,0) 55%)}
+.row.filled .open-tag{opacity:0;transform:translateY(-5px);transition:opacity .3s ease, transform .3s ease}
+.row.filled .new-tag{opacity:1;transform:none}
+.row.filled .src{opacity:1}
+.row.flash{animation:flash .9s ease}
+@keyframes flash{
+  0%{background:rgba(58,34,230,.22)}
+  100%{background:linear-gradient(90deg, rgba(58,34,230,.05), rgba(58,34,230,0) 55%)}
+}
+
+.sched-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 18px;border-top:1px solid var(--line);background:#FAFBFC;
+  font-family:var(--mono);font-size:.72rem;color:var(--ink-2);
+}
+.sched-foot b{color:var(--ink);font-weight:500}
+.replay{
+  font:inherit;font-family:var(--mono);color:var(--ink-2);
+  background:none;border:0;cursor:pointer;padding:2px 4px;border-radius:4px;
+}
+.replay:hover{color:var(--cure)}
+
+/* ---------- proof ---------- */
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.5)}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px);padding-block:clamp(32px,4vw,44px)}
+@media (max-width:760px){ .proof-grid{grid-template-columns:1fr;gap:26px} }
+.stat-n{font-family:var(--display);font-weight:700;font-stretch:88%;font-size:clamp(2.1rem,4.4vw,3.1rem);
+  letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.stat-l{margin-top:8px;font-size:.92rem;color:var(--ink-2);max-width:30ch}
+
+/* ---------- work ---------- */
+.work{padding-block:clamp(56px,8vw,88px)}
+.sec-head{max-width:52ch;margin-bottom:clamp(28px,4vw,44px)}
+h2{font-family:var(--display);font-weight:700;font-stretch:90%;font-size:clamp(1.75rem,3.6vw,2.5rem);
+  letter-spacing:-.032em;line-height:1.04;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,22px)}
+@media (max-width:860px){ .cards{grid-template-columns:1fr} }
+.card{background:var(--enamel);border:1px solid var(--line);border-radius:12px;padding:26px 24px 28px}
+.card h3{font-family:var(--display);font-weight:600;font-stretch:94%;font-size:1.22rem;
+  letter-spacing:-.025em;margin-bottom:10px}
+.card p{color:var(--ink-2);font-size:.97rem}
+.card .tick{display:block;width:26px;height:3px;border-radius:2px;background:var(--cure);margin-bottom:18px}
+
+/* ---------- close ---------- */
+.close{background:var(--ink);color:var(--enamel);border-radius:0}
+.close-inner{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px;
+  padding-block:clamp(44px,6vw,64px);
+}
+.close h2{margin-top:10px;max-width:18ch}
+.close .eyebrow{color:#8C93A3}
+.close p{color:#A7ADBA;max-width:40ch;margin-top:14px;font-size:.98rem}
+.close-act{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.close-act .mail{font-family:var(--mono);font-size:.78rem;color:#A7ADBA;text-decoration:none}
+.close-act .mail:hover{color:var(--enamel)}
+
+/* ---------- footer ---------- */
+.site-foot{
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+  padding-block:24px;font-family:var(--mono);font-size:.72rem;color:var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+  .replay{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap site-head">
+  <a class="brand" href="#top">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="7" fill="#3A22E6"/>
+      <rect x="7" y="9" width="18" height="4" rx="2" fill="#fff" opacity=".45"/>
+      <rect x="7" y="19" width="18" height="4" rx="2" fill="#fff"/>
+    </svg>
+    Chairside
+  </a>
+  <nav class="head-nav">
+    <a class="nav-link" href="#work">What we run</a>
+    <a class="nav-link" href="#numbers">Numbers</a>
+    <a class="btn" href="mailto:hello@chairside.co?subject=Booking%20a%2020-minute%20call">Book a call</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+
+      <div class="hero-copy">
+        <p class="eyebrow">New-patient marketing · private dental practices</p>
+        <h1>Your 2 o'clock is <em>empty.</em> We fill it.</h1>
+        <p class="hero-sub">Chairside runs the search ads, the Maps listing and the follow-up that put new patients in your open columns — and reports back in <strong>chairs filled</strong>, not impressions.</p>
+        <div class="hero-cta">
+          <a class="btn" href="mailto:hello@chairside.co?subject=Booking%20a%2020-minute%20call">Book a 20-minute call</a>
+          <a class="btn btn-ghost" href="#numbers">See the numbers</a>
+        </div>
+        <p class="hero-note">One practice per postcode. No lock-in after month three.</p>
+      </div>
+
+      <!-- signature element: the schedule that books itself -->
+      <div class="sched" id="sched">
+        <div class="sched-head">
+          <span class="sched-day">Tuesday</span>
+          <span class="sched-op">OPERATORY 2</span>
+        </div>
+
+        <ol class="sched-rows">
+          <li class="row booked">
+            <span class="time">8:00</span>
+            <span class="slot"><span class="label">Hygiene · 6-month recall</span></span>
+          </li>
+          <li class="row open" data-order="1">
+            <span class="time">9:00</span>
+            <span class="slot">
+              <span class="open-tag">open</span>
+              <span class="new-tag label"><b>New patient</b> · implant consult</span>
+            </span>
+            <span class="src">Google Ads</span>
+          </li>
+          <li class="row booked">
+            <span class="time">10:00</span>
+            <span class="slot"><span class="label">Crown seat</span></span>
+          </li>
+          <li class="row open" data-order="2">
+            <span class="time">11:00</span>
+            <span class="slot">
+              <span class="open-tag">open</span>
+              <span class="new-tag label"><b>New patient</b> · emergency, same day</span>
+            </span>
+            <span class="src">Maps</span>
+          </li>
+          <li class="row lunch">
+            <span class="time">12:00</span>
+            <span class="slot"><span class="label">Lunch</span></span>
+          </li>
+          <li class="row open" data-order="4">
+            <span class="time">1:00</span>
+            <span class="slot">
+              <span class="open-tag">open</span>
+              <span class="new-tag label"><b>New patient</b> · Invisalign assessment</span>
+            </span>
+            <span class="src">Website form</span>
+          </li>
+          <li class="row open" data-order="5" data-hero="true">
+            <span class="time">2:00</span>
+            <span class="slot">
+              <span class="open-tag">open</span>
+              <span class="new-tag label"><b>New patient</b> · whitening + hygiene</span>
+            </span>
+            <span class="src">Missed-call text</span>
+          </li>
+          <li class="row booked">
+            <span class="time">3:00</span>
+            <span class="slot"><span class="label">Root canal · #19</span></span>
+          </li>
+          <li class="row open" data-order="3">
+            <span class="time">4:00</span>
+            <span class="slot">
+              <span class="open-tag">open</span>
+              <span class="new-tag label">Returning · recall 8 months due</span>
+            </span>
+            <span class="src">Recall SMS</span>
+          </li>
+        </ol>
+
+        <div class="sched-foot">
+          <span aria-live="polite"><b id="openCount">5</b> slots open · <b id="valueCount">$0</b> booked production</span>
+          <button class="replay" id="replay" type="button">↺ replay</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROOF — replace with your own verified figures before launch -->
+  <section class="proof" id="numbers">
+    <div class="wrap proof-grid">
+      <div>
+        <p class="stat-n">38</p>
+        <p class="stat-l">New patients a month, median across practices by month three.</p>
+      </div>
+      <div>
+        <p class="stat-n">$41</p>
+        <p class="stat-l">Average cost per booked appointment — not per lead, per booking.</p>
+      </div>
+      <div>
+        <p class="stat-n">12 days</p>
+        <p class="stat-l">From kickoff to the first patient who found you through us.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work wrap" id="work">
+    <div class="sec-head">
+      <p class="eyebrow">What we run</p>
+      <h2>Three things, run properly, every week.</h2>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="tick" aria-hidden="true"></span>
+        <h3>Search &amp; Maps</h3>
+        <p>We take the three-pack for “dentist near me” across your catchment, and keep the profile, photos and reviews current enough to hold it.</p>
+      </article>
+      <article class="card">
+        <span class="tick" aria-hidden="true"></span>
+        <h3>Ads by procedure</h3>
+        <p>Campaigns built per treatment, not per practice. We bid where the case value covers the click — implants, ortho, emergencies — and stay out of the rest.</p>
+      </article>
+      <article class="card">
+        <span class="tick" aria-hidden="true"></span>
+        <h3>Follow-up that closes</h3>
+        <p>Missed calls texted back in five minutes, forms answered the same day, and recall lists worked until the slot actually has a name in it.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close">
+    <div class="wrap close-inner">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2>Bring your schedule to the call.</h2>
+        <p>Twenty minutes. We look at last month's open chair time, and tell you what we'd fill first and what it would cost. You keep the ad account, the number and the reviews either way.</p>
+      </div>
+      <div class="close-act">
+        <a class="btn btn-light" href="mailto:hello@chairside.co?subject=Booking%20a%2020-minute%20call">Book a 20-minute call</a>
+        <a class="mail" href="mailto:hello@chairside.co">hello@chairside.co</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap site-foot">
+  <span>© 2026 Chairside</span>
+  <span>One practice per postcode</span>
+</footer>
+
+<script>
+(function(){
+  var sched = document.getElementById('sched');
+  var rows  = Array.prototype.slice.call(sched.querySelectorAll('.row.open'));
+  var count = document.getElementById('openCount');
+  var value = document.getElementById('valueCount');
+  var replay = document.getElementById('replay');
+  var timers = [];
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // production value credited as each slot books
+  var worth = [1850, 340, 2400, 690, 220];
+
+  function order(r){ return parseInt(r.getAttribute('data-order'), 10); }
+  var sequence = rows.slice().sort(function(a,b){ return order(a) - order(b); });
+
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    sequence.forEach(function(r){ r.classList.remove('filled','flash'); });
+    count.textContent = rows.length;
+    value.textContent = '$0';
+  }
+
+  function fillAll(instant){
+    var open = rows.length, total = 0;
+    sequence.forEach(function(row, i){
+      var run = function(){
+        row.classList.add('filled');
+        if (row.dataset.hero && !instant) {
+          row.classList.add('flash');
+        }
+        open -= 1; total += worth[i] || 0;
+        count.textContent = open;
+        value.textContent = '$' + total.toLocaleString('en-US');
+      };
+      if (instant) run();
+      else timers.push(setTimeout(run, 900 + i * 750));
+    });
+  }
+
+  if (reduced) { fillAll(true); }
+  else {
+    // only start once the card is actually on screen
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) { fillAll(false); io.disconnect(); }
+        });
+      }, {threshold: .35});
+      io.observe(sched);
+    } else { fillAll(false); }
+  }
+
+  replay.addEventListener('click', function(){ reset(); fillAll(false); });
+})();
+</script>
+
+</body>
+</html>

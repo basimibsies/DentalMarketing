@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  /* clean, near-monochrome palette — one blue accent carries all emphasis */
+  --color-bg: #ffffff;
+  --color-surface: #f6f7f8;
+  --color-ink: #101113;
+  --color-ink-soft: #40434a;
+  --color-muted: #6f737c;
+  --color-line: #e6e8eb;
+  --color-hairline: #eef0f2;
+  --color-accent: #2563eb;
+  --color-accent-deep: #1d4ed8;
+  --color-accent-soft: #eef4ff;
+
+  /* one family everywhere; weight and size do the differentiating */
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  --radius-card: 16px;
+
+  --animate-flash: flash 0.9s ease;
+
+  @keyframes flash {
+    0% {
+      background-color: rgb(37 99 235 / 0.14);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+}
+
+/* shared page gutter — every section sits on the same measure */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1180px;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
