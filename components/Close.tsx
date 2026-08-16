@@ -20,7 +20,7 @@ export function Close() {
         </div>
 
         <div className="flex flex-col items-start gap-3">
-          <Button href={bookingHref} variant="light">
+          <Button href={bookingHref} variant="light" arrow>
             Talk to us
           </Button>
           <a

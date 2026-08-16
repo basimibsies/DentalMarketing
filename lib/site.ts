@@ -2,8 +2,8 @@
  * Everything you'd swap when this becomes your brand.
  */
 export const site = {
-  name: "Chairside",
-  email: "hello@chairside.co",
+  name: "Dentable",
+  email: "hello@dentable.co",
   tagline: "AI agents · private dental practices",
   promise: "One practice per postcode · No lock-in after month three",
 };

@@ -23,7 +23,7 @@ export function SiteHeader() {
         >
           Meet the agents
         </a>
-        <Button href={bookingHref} className="px-4 py-2.5 text-[0.9rem]">
+        <Button href={bookingHref} className="px-4 py-2.5 text-[0.9rem] [--lip:3px]">
           Talk to us
         </Button>
       </nav>

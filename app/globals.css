@@ -11,7 +11,9 @@
   --color-hairline: #eef0f2;
   --color-accent: #2563eb;
   --color-accent-deep: #1d4ed8;
+  --color-accent-shade: #1e40af;
   --color-accent-soft: #eef4ff;
+  --color-line-deep: #d8dce2;
 
   /* one family everywhere; weight and size do the differentiating */
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
@@ -51,6 +53,82 @@
     outline: 2.5px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 3px;
+  }
+}
+
+@layer components {
+  /*
+   * Key-cap buttons. A solid, unblurred bottom lip gives the face physical
+   * depth; pressing translates the face down by exactly the lip height so the
+   * bottom edge stays planted and the button reads as travelling into the page.
+   * --lip stays constant (it drives the travel); --lip-y is the shadow offset
+   * that collapses to 0 on press.
+   */
+  .btn {
+    --lip: 4px;
+    --lip-y: var(--lip);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition:
+      transform 0.1s ease,
+      box-shadow 0.1s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .btn:active {
+    transform: translateY(var(--lip));
+    --lip-y: 0px;
+  }
+
+  /* primary — the one blue accent, carried through to the lip */
+  .btn-solid {
+    background-color: var(--color-accent);
+    color: #fff;
+    box-shadow:
+      0 var(--lip-y) 0 var(--color-accent-deep),
+      0 calc(var(--lip-y) + 3px) 12px -6px rgb(29 78 216 / 0.5);
+  }
+
+  .btn-solid:hover {
+    background-color: var(--color-accent-deep);
+    box-shadow:
+      0 var(--lip-y) 0 var(--color-accent-shade),
+      0 calc(var(--lip-y) + 4px) 14px -6px rgb(29 78 216 / 0.55);
+  }
+
+  /* secondary — white face, the lip doubles as a weighted bottom border */
+  .btn-ghost {
+    border: 1px solid var(--color-line);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    box-shadow: 0 var(--lip-y) 0 var(--color-line-deep);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-line-deep);
+    background-color: var(--color-surface);
+    box-shadow: 0 var(--lip-y) 0 #c8ced6;
+  }
+
+  /* on the dark closing panel — white face, grey lip to read against black */
+  .btn-light {
+    background-color: #fff;
+    color: var(--color-ink);
+    box-shadow: 0 var(--lip-y) 0 #a7aeb8;
+  }
+
+  .btn-light:hover {
+    background-color: #f2f4f6;
+    box-shadow: 0 var(--lip-y) 0 #949ca7;
   }
 }
 
