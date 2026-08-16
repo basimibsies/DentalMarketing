@@ -18,7 +18,7 @@ export function Button({
   href: string;
   children: ReactNode;
   variant?: Variant;
-  /** trailing arrow — for the leading CTA of a section, not every button */
+  /** trailing arrow, for the leading CTA of a section, not every button */
   arrow?: boolean;
   className?: string;
 }) {

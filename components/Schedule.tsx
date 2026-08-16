@@ -13,7 +13,7 @@ function subscribeToMotionPreference(onChange: () => void) {
 
 type OpenRow = Extract<ScheduleRow, { kind: "open" }>;
 
-/** Open slots, in the order they book — 2 o'clock last. */
+/** Open slots, in the order they book, with 2 o'clock last. */
 const sequence = scheduleRows
   .map((row, index) => ({ row, index }))
   .filter((entry): entry is { row: OpenRow; index: number } => entry.row.kind === "open")

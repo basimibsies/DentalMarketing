@@ -11,7 +11,7 @@ export function Services() {
           Six agents on staff. No added payroll.
         </h2>
         <p className="mt-4 max-w-[52ch] text-[1rem] text-ink-soft">
-          Each one runs a job a person used to be paid for — around the clock,
+          Each one runs a job a person used to be paid for. Around the clock,
           without sick days, reporting to you.
         </p>
       </div>

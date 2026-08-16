@@ -1,19 +1,19 @@
 import type { SVGProps } from "react";
 
 /**
- * Brand lockup — gradient mark + wordmark.
+ * Brand lockup: gradient mark + wordmark.
  *
  * The wordmark carries no fill of its own, so it inherits the CSS text colour
  * (ink on light surfaces, white on dark) from one asset. The mark is painted
- * with a fixed accent gradient — these two hexes bracket --color-accent
+ * with a fixed accent gradient. These two hexes bracket --color-accent
  * (#2563eb), so it reads as the site accent with depth.
  *
  * The gradient is userSpaceOnUse rather than the default objectBoundingBox:
  * the mark is two separate paths, and a bbox gradient would restart on each
  * one instead of running once across the whole shape.
  *
- * `id` must be unique per rendered instance — duplicate SVG ids in a document
- * are invalid and make url(#…) references ambiguous.
+ * `id` must be unique per rendered instance, because duplicate SVG ids in a
+ * document are invalid and make url(#…) references ambiguous.
  *
  * The viewBox is cropped to the artwork (the source file carries ~44 units of
  * vertical padding), so a height utility maps 1:1 to the rendered logo.

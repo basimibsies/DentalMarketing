@@ -37,7 +37,7 @@ export function VideoFrame() {
         {heroVideo.caption}
       </p>
       <p className="absolute bottom-4 text-[0.66rem] uppercase tracking-[0.12em] text-white/35">
-        placeholder — set heroVideo.src in lib/site.ts
+        placeholder: set heroVideo.src in lib/site.ts
       </p>
     </div>
   );

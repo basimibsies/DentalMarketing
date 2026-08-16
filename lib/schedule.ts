@@ -1,6 +1,6 @@
 /**
  * A Tuesday in Operatory 2. `open` rows book themselves on the page,
- * in `order` — 2 o'clock lands last, because it's the one in the headline.
+ * in `order`: 2 o'clock lands last, because it's the one in the headline.
  */
 export type ScheduleRow =
   | { time: string; kind: "booked" | "lunch"; label: string }

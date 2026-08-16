@@ -3,7 +3,7 @@
  */
 export const site = {
   name: "Dentable",
-  email: "hello@dentable.co",
+  email: "basim@dentable.ai",
   tagline: "AI agents · private dental practices",
   promise: "One practice per postcode · No lock-in after month three",
 };
@@ -13,13 +13,13 @@ export const bookingHref = "https://cal.com/basim-ibsies-o4m3pi/30min";
 
 /**
  * Hero video. Drop your file in /public (e.g. /public/hero.mp4) and set
- * src to "/hero.mp4" — optionally a poster image the same way. While src
+ * src to "/hero.mp4", optionally a poster image the same way. While src
  * is empty the page shows a styled placeholder frame.
  */
 export const heroVideo = {
   src: "",
   poster: "",
-  caption: "How a Tuesday fills — 90 seconds",
+  caption: "How a Tuesday fills, in 90 seconds",
 };
 
 export type ServiceVignette =
@@ -41,7 +41,7 @@ export const services: {
   {
     eyebrow: "Search",
     title: "The Search Agent",
-    body: "Holds your spot in the Maps three-pack for “dentist near me.” Fresh photos, posts, Q&A and review replies, every day — the upkeep an agency used to bill you monthly for.",
+    body: "Holds your spot in the Maps three-pack for “dentist near me.” Fresh photos, posts, Q&A and review replies, every day. The upkeep an agency used to bill you monthly for.",
     impact: "Saves the SEO retainer",
     vignette: "maps",
   },
@@ -55,14 +55,14 @@ export const services: {
   {
     eyebrow: "Phones",
     title: "The Phone Agent",
-    body: "Texts back every missed call within minutes and books straight into your open slots — before the caller reaches the next practice on the list.",
+    body: "Texts back every missed call within minutes and books straight into your open slots, before the caller reaches the next practice on the list.",
     impact: "Recovers the calls your front desk can't catch",
     vignette: "sms",
   },
   {
     eyebrow: "Recall",
     title: "The Recall Agent",
-    body: "Works your lapsed recall list by SMS and email — politely, persistently — until the slot actually has a name in it.",
+    body: "Works your lapsed recall list by SMS and email, politely and persistently, until the slot actually has a name in it.",
     impact: "Fills hygiene columns from patients you already have",
     vignette: "recall",
   },

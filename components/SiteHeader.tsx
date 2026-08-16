@@ -8,7 +8,7 @@ export function SiteHeader() {
       <a href="#top" className="flex items-center text-ink no-underline">
         <Logo
           id="logo-header"
-          title={`${site.name} — home`}
+          title={`${site.name} home`}
           className="block h-6 w-auto"
         />
       </a>

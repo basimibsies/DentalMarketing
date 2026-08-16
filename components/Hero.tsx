@@ -17,7 +17,7 @@ export function Hero() {
         </h1>
 
         <p className="mx-auto mt-6 max-w-[54ch] text-[1.08rem] text-ink-soft">
-          {site.name} puts six AI agents to work on your practice — search, ads,
+          {site.name} puts six AI agents to work on your practice: search, ads,
           phones, recall, reviews, reporting. They make you money while
           you&rsquo;re chairside, and report back in{" "}
           <strong className="font-semibold text-ink">chairs filled</strong>, not

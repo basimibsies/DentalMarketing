@@ -2,7 +2,7 @@ import { Schedule } from "@/components/Schedule";
 import { site, type ServiceVignette } from "@/lib/site";
 
 /**
- * Hand-built UI vignettes — one per offer. Swap any of these for a real
+ * Hand-built UI vignettes, one per offer. Swap any of these for a real
  * product screenshot later by replacing the component with an <Image>.
  */
 
@@ -67,7 +67,7 @@ function AdsVignette() {
   return (
     <div className={`w-full max-w-[380px] overflow-hidden ${cardShell}`}>
       <p className="border-b border-hairline px-4 py-3 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">
-        Campaigns — March
+        Campaigns · March
       </p>
       {campaigns.map((c) => (
         <div
@@ -86,7 +86,7 @@ function AdsVignette() {
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-line" />
           Whitening
         </span>
-        <span className="text-[0.72rem] text-muted">paused — case value &lt; click</span>
+        <span className="text-[0.72rem] text-muted">paused: case value &lt; click</span>
       </div>
     </div>
   );
@@ -99,14 +99,14 @@ function SmsVignette() {
         Missed call · 4:02 pm
       </p>
       <div className="max-w-[85%] self-start rounded-2xl rounded-bl-md bg-ink px-4 py-3 text-[0.9rem] leading-snug text-white shadow-[0_8px_24px_-16px_rgba(16,17,19,0.4)]">
-        Hi, it&rsquo;s {site.name} Dental — sorry we missed you! Want us to hold
+        Hi, it&rsquo;s {site.name} Dental. Sorry we missed you! Want us to hold
         tomorrow&rsquo;s 9:00 for you?
         <span className="mt-1 block text-right text-[0.62rem] text-white/50">
           4:06 pm
         </span>
       </div>
       <div className={`max-w-[70%] self-end rounded-2xl rounded-br-md px-4 py-3 text-[0.9rem] text-ink ${cardShell}`}>
-        Yes please — 9 works.
+        Yes please, 9 works.
       </div>
     </div>
   );
@@ -134,7 +134,7 @@ function ReviewsVignette() {
             strokeWidth="1.3"
           />
         </svg>
-        3★ draft routed to you first — never posted
+        3★ draft routed to you first, never posted
       </p>
     </div>
   );
@@ -146,12 +146,12 @@ function ReportVignette() {
     { value: "$61.4k", label: "booked" },
     { value: "$43", label: "per appt" },
   ];
-  // 28 slot marks, 23 filled — the month at a glance
+  // 28 slot marks, 23 filled: the month at a glance
   const slots = Array.from({ length: 28 }, (_, i) => i < 23);
   return (
     <div className={`w-full max-w-[380px] px-5 py-4 ${cardShell}`}>
       <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">
-        March — one page
+        March · one page
       </p>
       <div className="mt-3 grid grid-cols-3 gap-2">
         {figures.map((f) => (
