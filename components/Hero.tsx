@@ -12,14 +12,14 @@ export function Hero() {
         </p>
 
         <h1 className="mx-auto max-w-[17ch] text-[clamp(2.6rem,6.2vw,4.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-ink text-balance">
-          Less time on marketing.{" "}
-          <span className="text-accent">More money from it.</span>
+          Your 2 o&rsquo;clock is empty.{" "}
+          <span className="text-accent">Our agents fill it.</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-[54ch] text-[1.08rem] text-ink-soft">
           {site.name} puts six AI agents to work on your practice — search, ads,
-          phones, recall, reviews, reporting. They replace the agency retainer
-          and the hours you spend on it, and report back in{" "}
+          phones, recall, reviews, reporting. They make you money while
+          you&rsquo;re chairside, and report back in{" "}
           <strong className="font-semibold text-ink">chairs filled</strong>, not
           impressions.
         </p>
