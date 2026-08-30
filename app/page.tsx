@@ -1,21 +1,58 @@
-import { Close } from "@/components/Close";
-import { Hero } from "@/components/Hero";
-import { Services } from "@/components/Services";
+import {
+  BannerSection,
+  CompareSection,
+  FaqJsonLd,
+  FaqSection,
+  FormatsSection,
+  HonestSection,
+  HowItWorksSection,
+  OutcomesSection,
+  PageHero,
+  PricingSection,
+  SecuritySection,
+  StatementSection,
+} from "@/components/Sections";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { home, pms } from "@/lib/site";
 
 export default function Home() {
   return (
     <>
-      <div id="top">
-        <SiteHeader />
-        <Hero />
-      </div>
-      <main className="flex-1">
-        <Services />
-        <Close />
+      <SiteHeader />
+
+      <main>
+        <PageHero
+          headline={home.headline}
+          accent={home.accent}
+          sub={home.sub}
+          strip={pms}
+        />
+
+        <StatementSection />
+
+        <FormatsSection />
+
+        <HowItWorksSection />
+
+        <OutcomesSection />
+
+        <CompareSection compare={home.compare} />
+
+        <PricingSection pricing={home.pricing} />
+
+        <HonestSection honest={home.honest} />
+
+        <SecuritySection />
+
+        <BannerSection />
+
+        <FaqSection items={home.faq} />
       </main>
+
       <SiteFooter />
+
+      <FaqJsonLd items={home.faq} />
     </>
   );
 }
